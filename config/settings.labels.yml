@@ -2,3 +2,7 @@
 access_token:
   label: DigitalOcean access token
   info: 'A personal access token from cloud.digitalocean.com → API. Read by doctl as DIGITALOCEAN_ACCESS_TOKEN.'
+label:
+  label: Menu button name
+  info: The name of this plugin's button on each site row, instead of the provider's, in each language if you like. Empty keeps the provider's name.
+  languages: true
