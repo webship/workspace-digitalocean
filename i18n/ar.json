@@ -1,0 +1,14 @@
+{
+  "Deploy (new deployment from source)…": "نشر (عملية نشر جديدة من المصدر)…",
+  "Deploy and run logs": "سجلات النشر والتشغيل",
+  "DigitalOcean": "DigitalOcean",
+  "DIGITALOCEAN": "DIGITALOCEAN",
+  "Last 10 deployments": "آخر 10 عمليات نشر",
+  "Link and the app": "الربط والتطبيق",
+  "list failed": "فشل عرض القائمة",
+  "no such app": "لا يوجد تطبيق بهذا الاسم",
+  "DigitalOcean access token": "رمز وصول DigitalOcean",
+  "A personal access token from cloud.digitalocean.com → API. Read by doctl as DIGITALOCEAN_ACCESS_TOKEN.": "رمز وصول شخصي من cloud.digitalocean.com → API. تقرؤه doctl باسم DIGITALOCEAN_ACCESS_TOKEN.",
+  "Menu button name": "اسم زر القائمة",
+  "The name of this plugin's button on each site row, instead of the provider's, in each language if you like. Empty keeps the provider's name.": "اسم زر هذه الإضافة في كل صف موقع بدلًا من اسم المزوّد، بكل لغة إن شئت. يُبقي الحقل الفارغ اسم المزوّد."
+}
