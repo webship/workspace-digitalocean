@@ -66,7 +66,7 @@ bash cmd-tools-digitalocean.sh <project> [verb]
 | --- | --- |
 | `--link` <value> | Link the project to an App Platform app by its id. Find ids with: doctl apps list |
 | `--database` <value> | Remember the managed database cluster id --pull-db dumps from (doctl databases list). The app's own spec rarely says it. |
-| `--push` | Deploy: trigger a new deployment of the app from its source (doctl apps create-deployment --wait). |
+| `--push` | Deploy: trigger a new deployment of the app from its source (doctl apps create-deployment --wait). Outward-facing: names the app and its source, and asks before it deploys. |
 | `--environment` <value> | Environment for THIS run. An App Platform app has one: production. Kept for the family's shape. |
 | `--environments` | Show the app, its live URL, its active deployment and region. |
 | `--select` <value> | Remember which environment this project works against (production). Checked against the real list. |

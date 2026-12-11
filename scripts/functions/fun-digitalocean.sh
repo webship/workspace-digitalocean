@@ -88,9 +88,39 @@ function digitalocean_pull_files() {
   return 1 ;
 }
 
+# What a deployment of the app would build: its name and each component's source (repository and
+# branch, or image), from the app spec. Prints nothing when doctl cannot read the app.
+function digitalocean_app_sources() {
+  doctl apps get "$1" -o json 2>/dev/null | python3 -c 'import json,sys
+d=json.load(sys.stdin); a=d[0] if isinstance(d,list) else d; spec=a.get("spec") or {}
+print("name\t%s" % (spec.get("name") or ""))
+for kind in ("services","static_sites","workers","jobs","functions"):
+    for c in spec.get(kind) or []:
+        g=c.get("github") or c.get("gitlab") or c.get("bitbucket")
+        if g: src="%s, branch %s" % (g.get("repo",""), g.get("branch",""))
+        elif c.get("git"): src="%s, branch %s" % (c["git"].get("repo_clone_url",""), c["git"].get("branch",""))
+        elif c.get("image"):
+            i=c["image"]; src="image %s/%s:%s" % (i.get("registry") or i.get("registry_type",""), i.get("repository",""), i.get("tag") or "latest")
+        else: src="(no source in the spec)"
+        print("source\t%s %s: %s" % (kind.rstrip("s").replace("_"," "), c.get("name",""), src))' 2>/dev/null ;
+}
+
+# A deploy is outward-facing: it says which app and which source, and asks first, from the terminal,
+# the way the other hosting tools do. Without a terminal to ask on, nothing is deployed.
 function digitalocean_do_push() {
-  local project_path="$1" app="$2";
-  echo "Creating a new deployment of app ${app} from its source (the branch or image the app spec names)…" ;
+  local project_path="$1" app="$2" info name a;
+  info="$(digitalocean_app_sources "${app}")";
+  name="$(printf '%s\n' "${info}" | awk -F'\t' '$1=="name"{print $2}')";
+  echo "Deploy app ${name:-${app}} (${app}) on DigitalOcean App Platform: a new deployment from its source, as the app spec names it." ;
+  if printf '%s\n' "${info}" | grep -q '^source' ; then
+    printf '%s\n' "${info}" | awk -F'\t' '$1=="source"{print "  " $2}' ;
+  else
+    echo "  (the app spec could not be read: the source is whatever it names; doctl apps spec get ${app})" ;
+  fi
+  echo "  The live app changes." ;
+  read -r -p "  Continue? [y/N] " a < /dev/tty || { echo "Not deployed: no terminal to ask on."; return 1; } ;
+  [[ "${a}" =~ ^[Yy] ]] || { echo "Not deployed."; return 1; } ;
+  echo "Creating a new deployment of app ${app}…" ;
   doctl apps create-deployment "${app}" --wait || return 1 ;
 }
 

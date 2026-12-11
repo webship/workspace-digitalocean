@@ -87,7 +87,7 @@ bash cmd-tools-digitalocean.sh <project> --push
 
 ## Rules
 
-- Never `--push` on your own: nothing asks before it deploys.
+- Never `--push` on your own: a deploy is outward-facing and asks for a confirmation in a terminal.
 - Never `--link` to an id the person did not give, and never `--force`: it relinks a project that already points somewhere else.
 - One project at a time, named by the person.
 - What the command prints about a refused credential is a finding: report it, do not work around it.
