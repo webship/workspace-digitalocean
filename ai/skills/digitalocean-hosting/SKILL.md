@@ -100,8 +100,8 @@ bash core/scripts/plugins.sh --check digitalocean                     # the comm
 - **The database pull needs the cluster**: name it once with `--database` (`doctl databases list`); the app's own spec rarely says it. The dump uses `mysqldump` or `pg_dump` on the machine.
 - **No files pull**: the files of an app live in Spaces and are not synced from here.
 - **The log entry follows**: after the latest deploy log it follows the run logs until it is interrupted. It is for a terminal.
-- **The deploy does not ask.** `--push` triggers a new deployment of the app from its source and waits for it (`doctl apps create-deployment --wait`).
-- **A deploy is outward-facing.** This command does not ask before it starts one: it is
+- **The deploy asks first.** `--push` names the app and the source of each component (repository and branch, or image) from the app spec, asks `Continue? [y/N]` in the terminal, then triggers a new deployment and waits for it (`doctl apps create-deployment --wait`). Without a terminal to ask on, nothing is deployed.
+- **A deploy is outward-facing.** It asks for a confirmation in a terminal: it is
   not a step for an AI assistant to take on its own.
 
 ## The book
