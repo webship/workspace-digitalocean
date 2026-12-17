@@ -1,5 +1,9 @@
 # @webship.co/workspace-digitalocean
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-digitalocean) · [GitHub](https://github.com/webship/workspace-digitalocean) · [Issues](https://github.com/webship/workspace-digitalocean/issues) · [Releases](https://github.com/webship/workspace-digitalocean/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/digitalocean) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 DigitalOcean for the [Webship Workspace](https://github.com/webship/workspace) dashboard: the **DIGITALOCEAN**
 menu on every site row, a live-site chip on the project card, "Link to DigitalOcean" when a new folder is
 made, and the `cmd-tools-digitalocean.sh` command in every site workspace. A provider of
@@ -8,15 +12,17 @@ the environments modal, the get-database-and-files flow and the New-folder secti
 
 An App Platform app has one environment (production) with one live URL, so the environments list is the app itself and its deployments. A deploy triggers a new deployment from the app's source; the logs are `doctl apps logs`; the database comes from a managed cluster you name once with `--database <cluster-id>` (`doctl databases connection` gives the details, `mysqldump`/`pg_dump` do the dump — your machine's IP must be in the cluster's trusted sources). There is no files mount: App Platform apps keep their files in Spaces, which is an S3 bucket, not something this plugin syncs.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
-bash core/scripts/plugins.sh --require github:webship/workspace-digitalocean
+bash core/scripts/plugins.sh --require @webship.co/workspace-digitalocean
 bash core/scripts/plugins.sh --activate digitalocean
 bash core/scripts/plugins.sh --install digitalocean
 bash core/scripts/plugins.sh --configure digitalocean      # core/config/plugin.digitalocean.settings.yml
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require digitalocean --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page.
 
